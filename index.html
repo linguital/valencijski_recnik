@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<title>Гл. речник: гестикулирати</title>
+<style>
+body { font-family: 'Segoe UI', sans-serif; background:#f0f2f5; margin:0; padding:0;}
+header { display:flex; background:#007acc; color:#fff; padding:12px 20px; align-items:center; gap:20px; }
+header a { color:#fff; text-decoration:none; font-weight:500; }
+header a:hover { text-decoration:underline; }
+#searchBar { margin-left:auto; padding:4px 8px; border-radius:4px; border:none; }
+.entry{background:#fff; border-radius:10px; padding:20px; max-width:900px; margin:20px auto; box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+.sense{margin-top:15px; padding:15px; background:#f7f9fc; border-left:5px solid #007acc; border-radius:5px;}
+.sectionToggle{cursor:pointer; color:#007acc; font-weight:bold; margin-bottom:5px; display:inline-block;}
+.subsection{max-height:0; overflow:hidden; transition:max-height 0.4s ease, opacity 0.4s ease; opacity:0;}
+.subsection.open{max-height:1000px; opacity:1;}
+.thetaRole{margin-top:10px; padding:10px; background:#e8f0fe; border-radius:5px;}
+.formGrp{margin-left:20px; padding:8px; background:#fff; border-left:3px solid #4caf50; border-radius:5px; margin-top:5px; overflow: visible;}
+.formHeader { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.formHeader .semant:first-of-type { margin-left:30px; }
+.semant{display:inline-block; background:#ffeb3b; padding:2px 6px; border-radius:4px; font-size:0.9em;}
+.realisation{margin-top:6px; display:block; line-height:1.4em; white-space:normal; word-break:normal;}
+.realisation span.word{font-style:italic;}
+.realisation span.freq{margin-left:2px;}
+.realisation span.wrapper{white-space:nowrap; display:inline-block;}
+.examples, .comments{margin-left:0; margin-top:8px; padding-left:0; font-size:0.9em; line-height:1.6em;}
+.examples li, .comments li{list-style:none; margin-bottom:4px; display:block;}
+.examples li::before{content:"💡 "; margin-right:6px; display:inline-block;}
+.comments li::before{content:"📝 "; margin-right:6px; display:inline-block;}
+.highlight { color: #007acc; font-weight:500; }
+.gramKey{color:#007acc; font-weight:600;}
+@media screen and (max-width: 768px) {
+  body { padding: 10px; }
+  header { flex-wrap: wrap; padding: 10px; gap: 10px; }
+  header a { font-size: 0.9em; }
+  #searchBar { width: 100%; margin-top: 5px; }
+  .entry { padding: 15px; margin: 10px; }
+  .formHeader { flex-direction: column; align-items: flex-start; gap: 5px; }
+  .semant { margin-left: 0; margin-top: 3px; }
+  .realisation span.wrapper { display: block; margin-bottom: 3px; }
+  .examples li, .comments li { font-size: 0.85em; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#">Почетна</a>
+  <a href="#">Списак глагола</a>
+  <a href="#">О речнику</a>
+  <a href="#">Честа питања</a>
+  <a href="#">О нама</a>
+  <input id="searchBar" type="text" placeholder="Претражи речник...">
+</header>
+
+<div class="entry" id="entryContainer"></div>
+
+<script>
+const parser = new DOMParser();
+const xmlString = `<entry xml:id="gestikulirati" type="verb">
+  <form type="lemma">
+    <orth>гестикулирати</orth>
+  </form>
+  <sense xml:id="gestikulirati.sense1">
+    <def>правити гестове, покретати руке или друге делове тела како би се потенцирао говор или да би се изразило неко душевно стање, пренела каква порука</def>
+    <thetaRoles>
+      <thetaRole type="agent">
+        <formGrp>
+          <form pos="noun" case="nominative">
+            <semant>биће</semant>
+            <semant>организација</semant>
+            <semant>тело</semant>
+            <realisation frequency="9">човек</realisation>
+            <realisation frequency="6">дете</realisation>
+            <realisation frequency="4">тренер</realisation>
+            <realisation frequency="4">особа</realisation>
+            <realisation frequency="3">председник</realisation>
+            <realisation frequency="3">беба</realisation>
+            <realisation frequency="3">отац</realisation>
+            <realisation frequency="3">Роналдо</realisation>
+            <realisation frequency="2">Новак</realisation>
+            <realisation frequency="2">мушкарац</realisation>
+            <examples>
+              <example1>Jedan *osumnjičeni* je stajao na uglu i „gestikulirao“ nekome na suprotnom uglu, saopštila je policija.</example1>
+              <example2>*Ančeloti* je pričao ozbiljno i jasno gestikulirao španskom fudbaleru, međutim kao da ga nije shvatio ozbiljno.</example2>
+              <example3>Figure: jedan lakat na šanku/stolu, piće u drugoj ruci; oba lakta na stolu, piće pred subjektom; jedan dlan ispružene ruke na šanku/stolu, druga *ruka* gestikulira (s pićem ili bez) — vrhunac raspoloženja.</example3>
+            </examples>
+            <comments>
+              
+            </comments>
+          </form>
+        </formGrp>
+      </thetaRole>
+      <thetaRole type="theme">
+        <formGrp>
+          <form type="clause" complementizer="x">
+            <semant>ситуација</semant>
+            <realisation frequency="3">требати</realisation>
+            <realisation frequency="2">полудео</realisation>
+            <realisation frequency="1">престати</realisation>
+            <realisation frequency="1">стати</realisation>
+            <realisation frequency="1">тих</realisation>
+            <realisation frequency="1">утишати се</realisation>
+            <realisation frequency="1">силовати</realisation>
+            <realisation frequency="1">ћорав</realisation>
+            <realisation frequency="1">свестан</realisation>
+            <realisation frequency="1">очекиван</realisation>
+            <examples>
+              <example1>Čanak je kasnije gestikulirao *da nije trebalo tu da stoji*.</example1>
+              <example2>Potom je gestikulirao *da mu je nedostajao centimetar, dva visine*.</example2>
+              <example3>Uzmem salvetu, olovku i crtam: krigla sa penom, pa gestikuliram *kako to pijem*.</example3>
+            </examples>
+            <comments>
+              
+            </comments>
+          </form>
+        </formGrp>
+        <formGrp>
+          <form pos="noun" case="accusative">
+            <semant>биће</semant>
+            <semant>предмет</semant>
+            <semant>ситуација</semant>
+            <realisation frequency="3">клање</realisation>
+            <realisation frequency="1">знак</realisation>
+            <realisation frequency="1">симбол</realisation>
+            <realisation frequency="1">обележје</realisation>
+            <realisation frequency="1">фаул</realisation>
+            <realisation frequency="1">осећање</realisation>
+            <realisation frequency="1">спуштање</realisation>
+            <realisation frequency="1">испијање</realisation>
+            <realisation frequency="1">плач</realisation>
+            <realisation frequency="1">телефонирање</realisation>
+            <examples>
+              <example1>A onda svaki od njih pokazuje da nije skroz emigrirao i čim da gol gestikulira *obeležje* svoje prethodne države.</example1>
+              <example2>Naime, francuski košarkaš je pogledao ka navijačima Barselone i gestikulirao *klanje*!</example2>
+              <example3>Lik na svaki kontakt gestikulira *faul*.</example3>
+            </examples>
+            <comments>
+              
+            </comments>
+          </form>
+        </formGrp>
+      </thetaRole>
+      <thetaRole type="addressee">
+        <formGrp>
+          <form pos="noun" case="dative">
+            <semant>биће</semant>
+            <semant>организација</semant>
+            <realisation frequency="1">судија</realisation>
+            <realisation frequency="1">судац</realisation>
+            <realisation frequency="1">публика</realisation>
+            <realisation frequency="1">оркестар</realisation>
+            <realisation frequency="1">човек</realisation>
+            <realisation frequency="1">саиграч</realisation>
+            <realisation frequency="1">управа</realisation>
+            <realisation frequency="1">фото-репортер</realisation>
+            <realisation frequency="1">Британац</realisation>
+            <realisation frequency="1">активисткиња</realisation>
+            <realisation frequency="1">Кузмић</realisation>
+            <examples>
+              <example1>Učitelj je gestikulirao *Debiju* da prestane.</example1>
+              <example2>I nije se smirio ni posle isključenja, već je gestikulirao *navijačima* da ćute, stavljajući kažiprst na usta.</example2>
+              <example3>Videvši čoveka u odelu, radnik se smesta povlači, gestikulira *aktivistkinjama* da odu.</example3>
+            </examples>
+            <comments>
+              
+            </comments>
+          </form>
+        </formGrp>
+        <formGrp>
+          <form type="pp">
+            <semant>биће</semant>
+            <semant>организација</semant>
+            <realisation frequency="11">ка навијачима</realisation>
+            <realisation frequency="5">ка клупи</realisation>
+            <realisation frequency="4">ка публици</realisation>
+            <realisation frequency="4">према навијачима</realisation>
+            <realisation frequency="3">ка Србима</realisation>
+            <realisation frequency="3">према публици</realisation>
+            <realisation frequency="3">према судији</realisation>
+            <realisation frequency="2">ка људима</realisation>
+            <realisation frequency="1">ка Килијану</realisation>
+            <realisation frequency="1">ка боксу</realisation>
+            <realisation frequency="1">ка саиграчу</realisation>            
+            <examples>
+              <example1>Često su posle istih naši igrači širili ruke i gestikulirali *ka Gaboncu*.</example1>
+              <example2>Naime, Rus je posle poslednjeg poena gestikulirao *prema njoj* na jedan negativan način.</example2>
+              <example3>Fudbaler Slovenije Jasmin Kurtić neprimereno je gestikulirao *u pravcu srpskih navijača*.</example3>
+            </examples>
+            <comments>
+              
+            </comments>
+          </form>
+        </formGrp>
+      </thetaRole>
+      <thetaRole type="circumstance">
+        <formGrp>
+          <form pos="noun" case="instrumental">
+            <semant>тело</semant>
+            <realisation frequency="69">рука</realisation>
+            <realisation frequency="4">глава</realisation>
+            <realisation frequency="3">прст</realisation>
+            <realisation frequency="1">кажипрст</realisation>
+            <realisation frequency="1">шака</realisation>
+            <realisation frequency="1">раме</realisation>
+            <realisation frequency="1">усна</realisation>
+            <realisation frequency="1">тело</realisation>
+            <examples>
+              <example1>Gestikulirajući *rukom* u stilu "ne čujem vas dovoljno", Nole je sa setom "u džepu" otišao na pauzu.</example1>
+              <example2>Potrudite se da uočite momente kada on kaže “da”, a pokretima glave kaže “ne”, i neprimetno gestikulira *ramenima*.</example2>
+              <example3>Ona još uvek ne zna da govori niti da gestikulira *telom*.</example3>
+            </examples>
+            <comments>
+              
+            </comments>
+          </form>
+        </formGrp>
+        <formGrp>
+          <form pos="adverb">
+            <realisation frequency="29">живо</realisation>
+            <realisation frequency="16">много</realisation>
+            <realisation frequency="12">непристојно</realisation>
+            <realisation frequency="11">превише</realisation>
+            <realisation frequency="9">често</realisation>
+            <realisation frequency="7">жустро</realisation>
+            <realisation frequency="6">мало</realisation>
+            <realisation frequency="6">само</realisation>
+            <realisation frequency="6">стално</realisation>
+            <realisation frequency="6">љутито</realisation>
+            <examples>
+              <example1>Žena svoju uznemirenost vrlo *glasno* gestikulira.</example1>
+              <example2>Ne liči na Džemsa Bonda ako ni zbog čega drugog a ono zato što veoma *živo* gestikulira i ne pije votku-martini.</example2>
+              <example3>„I istinita!“, odgovara ona, *žustro* gestikulirajući.</example3>
+            </examples>
+          </form>
+        </formGrp>
+        <formGrp>
+          <form type="pp">
+            <realisation frequency="2">по наређењу</realisation>
+            <realisation frequency="2">током разговора</realisation>
+            <realisation frequency="1">са дететом</realisation>
+            <realisation frequency="1">поред линије</realisation>
+            <realisation frequency="1">са ентузијазмом</realisation>
+            <realisation frequency="1">током меча</realisation>
+            <realisation frequency="1">на терену</realisation>
+            <realisation frequency="1">током говора</realisation>
+            <realisation frequency="1">током наступа</realisation>
+            <realisation frequency="1">пред камерама</realisation>
+            <examples>
+              <example1>Na primer, kako gestikulirate *prilikom predavanja*, da li govorite prebrzo, čime odajete nesigurnost i nekompetentnost, ili vam je govor previše spor, pa delujete monotono i tako dalje.</example1>
+              <example2>Ruski predsednik Vladimir Putin, gestikulirajući *tokom govora* tokom godišnjeg sastanka sa najvišim vojnim zvaničnicima u Nacionalnom centru za kontrolu odbrane u Moskvi, 24. decembra 2019.</example2>
+              <example3>Izaberite jednu karticu i gestikulirajte *sa detetom* dato osećanje.</example3>
+            </examples>
+            <comments>
+              
+            </comments>
+          </form>
+        </formGrp>
+      </thetaRole>
+    </thetaRoles>
+    <gramGrp>
+      <gram type="aspect">двовидски</gram>
+      <gram type="freqVForm">презент</gram>
+      <gram type="freqPerson">треће</gram>
+      <gram type="freqNumber">једнина</gram>
+    </gramGrp>
+  </sense>
+</entry>
+`; // your XML shortened for brevity
+
+const caseMap = { "nominative":"номинатив", "accusative":"акузатив", "dative":"датив", "instrumental":"инструментал", "adverb":"прилог" };
+const posMap = { "noun":"именица", "clause":"реченица", "pp":"предлошко-падежна конструкција", "adverb":"прилог"};
+
+const xmlDoc = parser.parseFromString(xmlString,"application/xml");
+const container = document.getElementById("entryContainer");
+
+const lemma = xmlDoc.querySelector("form orth").textContent;
+const lemmaDiv = document.createElement("div");
+lemmaDiv.innerHTML = `<h1>${lemma}</h1>`;
+container.appendChild(lemmaDiv);
+
+xmlDoc.querySelectorAll("sense").forEach((sense, idx)=>{
+  const senseDiv = document.createElement("div"); senseDiv.className="sense";
+  senseDiv.innerHTML=`<p><strong>${idx+1}.</strong> ${sense.querySelector("def").textContent}</p>`;
+
+  // Gram info
+  const gramDiv = document.createElement("div");
+  const gramBtn = document.createElement("span"); gramBtn.className="sectionToggle"; gramBtn.textContent="▶ Граматичке информације";
+  const gramContent = document.createElement("div"); gramContent.className="subsection";
+  const icons = {aspect:'⏱', freqVForm:'📝', freqPerson:'🎭', freqNumber:'🔢'};
+  const labels = {aspect:'Гл. вид', freqVForm:'Најчешћи гл. облик', freqPerson:'Најчешће лице', freqNumber:'Најчешћи број'};
+  sense.querySelectorAll("gramGrp gram").forEach(g=>{
+    const p = document.createElement("p");
+    p.innerHTML = `${icons[g.getAttribute("type")]} <span class="gramKey">${labels[g.getAttribute("type")]}</span>: ${g.textContent}`;
+    gramContent.appendChild(p);
+  });
+  gramBtn.addEventListener("click",()=>{gramContent.classList.toggle('open'); gramBtn.textContent = gramContent.classList.contains('open') ? "▼ Граматичке информације" : "▶ Граматичке информације";});
+  gramDiv.appendChild(gramBtn); gramDiv.appendChild(gramContent); senseDiv.appendChild(gramDiv);
+
+  // Theta roles
+  const thetaDiv = document.createElement("div");
+  const thetaBtn = document.createElement("span"); thetaBtn.className="sectionToggle"; thetaBtn.textContent="▶ Учесници ситуације";
+  const thetaContent = document.createElement("div"); thetaContent.className="subsection";
+
+  sense.querySelectorAll("thetaRole").forEach(role=>{
+    const roleDiv = document.createElement("div"); roleDiv.className="thetaRole";
+    const labelsRole = {agent:'Вршилац', theme:'Предмет', addressee:'Прималац', circumstance:'Околности'};
+    const roleLabel = labelsRole[role.getAttribute("type")]||role.getAttribute("type");
+    const roleBtn = document.createElement("span"); roleBtn.className="sectionToggle"; roleBtn.textContent=`▶ ${roleLabel}`;
+    const roleContent=document.createElement("div"); roleContent.className="subsection";
+
+    role.querySelectorAll("formGrp").forEach(fg=>{
+      const fgDiv=document.createElement("div"); fgDiv.className="formGrp";
+      const form=fg.querySelector("form");
+      let pos=form.getAttribute("pos")||form.getAttribute("type"); pos = posMap[pos]||pos;
+      let cs=form.getAttribute("case")||form.getAttribute("preposition")||''; cs = caseMap[cs]||cs;
+
+      // Header
+      const headerDiv=document.createElement("div"); headerDiv.className="formHeader";
+      const labelSpan=document.createElement("span"); labelSpan.innerHTML=`<strong>Облик:</strong> ${pos} ${cs? '('+cs+')':''}`;
+      headerDiv.appendChild(labelSpan);
+      form.querySelectorAll("semant").forEach(s=>{const span=document.createElement("span"); span.className="semant"; span.textContent=s.textContent; headerDiv.appendChild(span);});
+      fgDiv.appendChild(headerDiv);
+
+      // Realisations with wrapper to prevent word-break
+      const rDiv = document.createElement("div"); rDiv.className="realisation";
+      Array.from(form.querySelectorAll("realisation")).forEach(r=>{
+        const wrapper = document.createElement("span"); wrapper.className="wrapper";
+        const spanWord = document.createElement("span"); spanWord.className="word"; spanWord.textContent=r.textContent;
+        const spanFreq = document.createElement("span"); spanFreq.className="freq"; spanFreq.textContent=`(${r.getAttribute("frequency")})`;
+        wrapper.appendChild(spanWord); wrapper.appendChild(spanFreq);
+        rDiv.appendChild(wrapper);
+        rDiv.appendChild(document.createTextNode(" "));
+      });
+      fgDiv.appendChild(rDiv);
+
+      // Examples
+      const exNode=form.querySelector("examples");
+      if(exNode){
+        const exDiv=document.createElement("ul"); exDiv.className="examples";
+        Array.from(exNode.children).forEach(e=>{
+          const li=document.createElement("li");
+          li.innerHTML = e.textContent.replace(/\*(.*?)\*/g, '<span class="highlight">$1</span>');
+          exDiv.appendChild(li);
+        });
+        fgDiv.appendChild(exDiv);
+      }
+
+      roleContent.appendChild(fgDiv);
+    });
+
+    roleBtn.addEventListener("click",()=>{roleContent.classList.toggle('open'); roleBtn.textContent=roleContent.classList.contains('open')?`▼ ${roleLabel}`:`▶ ${roleLabel}`;});
+    roleDiv.appendChild(roleBtn); roleDiv.appendChild(roleContent); thetaContent.appendChild(roleDiv);
+  });
+
+  thetaBtn.addEventListener("click",()=>{thetaContent.classList.toggle('open'); thetaBtn.textContent=thetaContent.classList.contains('open')?"▼ Учесници ситуације":"▶ Учесници ситуације";});
+  thetaDiv.appendChild(thetaBtn); thetaDiv.appendChild(thetaContent); senseDiv.appendChild(thetaDiv);
+
+  container.appendChild(senseDiv);
+});
+</script>
+</body>
+</html>
+
+
+
+
